@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the COLM 2025 paper when using OpinioRAG resources."
+title: OpinioRAG
+type: software
+authors:
+  - family-names: Nayeem
+    given-names: Mir Tafseer
+  - family-names: Rafiei
+    given-names: Davood
+repository-code: https://github.com/tafseer-nayeem/OpinioRAG
+url: https://tafseer-nayeem.github.io/OpinioRAG/
+preferred-citation:
+  type: conference-paper
+  title: "OpinioRAG: Towards Generating User-Centric Opinion Highlights from Large-scale Online Reviews"
+  authors:
+    - family-names: Nayeem
+      given-names: Mir Tafseer
+    - family-names: Rafiei
+      given-names: Davood
+  collection-title: Second Conference on Language Modeling
+  year: 2025
+  url: https://openreview.net/forum?id=R94bCTckhV
