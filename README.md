@@ -28,9 +28,11 @@
 
 ## How can AI summarize reviews around what each reader cares about?
 
-A traveler reading a handful of reviews may miss a recurring complaint. A generic summary can miss it too if the issue matters to a small group of guests. OpinioRAG uses retrieval and generation without additional training to answer the reader’s own questions.
+A reader can miss a decisive detail in thousands of reviews. A generic summary can miss it too when the issue matters to only a few people. We study how to give readers control over what a summary covers while preserving what reviewers meant.
 
-Readers decide **which questions to ask**, **how many pros and how many cons** they want, and **how long each highlight should be**. OpinioRAG retrieves evidence for each query, returns a structured list of highlights by topic and sentiment, and checks each claim against the original reviews.
+- **OpinioBank** connects guest reviews with expert summaries and human-annotated queries.
+- **OpinioRAG** retrieves evidence and generates structured highlights without additional training. Readers choose the topics, the length of each highlight and separate counts for pros and cons.
+- **Opinion verification** compares each highlight directly with guest evidence, checking the aspect, specific opinion and sentiment without requiring an expert reference answer.
 
 > **Example request:** Give me one pro about the rooftop view and two cons, one about pool capacity and one about drinks service. Use at most 15 words per highlight.
 
