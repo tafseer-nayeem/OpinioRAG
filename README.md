@@ -28,6 +28,8 @@
 
 ## How can AI summarize reviews around what each reader cares about?
 
+A traveler reading a handful of reviews may miss a recurring complaint. A generic summary can miss it too if the issue matters to a small group of guests. OpinioRAG uses retrieval and generation without additional training to answer the reader’s own questions.
+
 Readers decide **which questions to ask**, **how many pros and how many cons** they want, and **how long each highlight should be**. OpinioRAG retrieves evidence for each query, returns a structured list of highlights by topic and sentiment, and checks each claim against the original reviews.
 
 > **Example request:** Give me one pro about the rooftop view and two cons, one about pool capacity and one about drinks service. Use at most 15 words per highlight.
@@ -51,7 +53,7 @@ Source: [Appendix I, Tables 10–12](https://arxiv.org/pdf/2509.00285#page=37). 
 </p>
 
 1. **Retrieve.** BM25 ranks sentences by lexical overlap. Dense retrieval can also find related descriptions phrased differently. We keep five or ten sentences per query.
-2. **Synthesize.** Users set the number of pros and the number of cons independently. The model returns two lists in structured JSON. In our experiments, each highlight covers one aspect in at most 15 words.
+2. **Synthesize.** Readers choose the queries and set separate counts for pros and cons. The direct long-context prompt asks for both lists at once. OpinioRAG generates one JSON highlight per query, covering one aspect in at most 15 words. For evaluation, we group highlights by the expert query’s polarity (Appendix B).
 3. **Verify.** The [AOS extractor](Model/README.md) identifies the aspect, opinion and sentiment in both the evidence and the highlight. Comparing these triplets helps distinguish an incorrect topic from a reversed sentiment or a changed claim.
 
 ## OpinioBank
@@ -63,6 +65,18 @@ Source: [Appendix I, Tables 10–12](https://arxiv.org/pdf/2509.00285#page=37). 
 | 500 | 5,975 | 1,456 | ~1,500 on average | ~207,000 on average |
 
 [Dataset on Hugging Face](https://huggingface.co/datasets/tafseer-nayeem/OpinioBank) · [Schema and collection process](Dataset/README.md) · [Geographic coverage](https://tafseer-nayeem.github.io/OpinioRAG/#dataset)
+
+## What does retrieval add?
+
+For a venue with thousands of opinions, a specific drawback can be easy to miss. Retrieving ten sentences per query improved overlap with expert highlights more for cons than for pros across all three generators.
+
+| Generator (Table 2) | Pros: long context → BM25 | Cons: long context → BM25 |
+| --- | ---: | ---: |
+| GPT-4o mini | 29.97 → 35.92 | 18.97 → 30.59 |
+| Claude 3.5 Haiku | 32.70 → 35.89 | 20.07 → 29.08 |
+| Gemini 2.0 Flash | 30.62 → 33.95 | 20.81 → 29.45 |
+
+ROUGE-1 measures wording shared with experts. Our reference-free verification instead compares each highlight directly with the guests’ words. A separate model judgment assesses usefulness, while the evidence checks below ask whether guests support each claim.
 
 ## Which retriever works better?
 
