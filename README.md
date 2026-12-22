@@ -26,19 +26,23 @@
   <a href="#citation">Citation</a>
 </p>
 
-## A rooftop pool sounds great. How many people can use it?
+## How can AI summarize reviews around what each reader cares about?
 
-One traveler wants a view of the Las Vegas Strip. Another wants to know whether the pool gets crowded. An overall rating gives neither traveler the detail they need.
+Readers decide **which questions to ask**, **how many pros and how many cons** they want, and **how long each highlight should be**. OpinioRAG retrieves evidence for each query, returns a structured list of highlights by topic and sentiment, and checks each claim against the original reviews.
 
-**OpinioRAG** retrieves review sentences for each question and writes a short highlight for each topic. The request specifies how many pros and cons to include, how long the highlights should be and how to organize them.
+> **Example request:** Give me one pro about the rooftop view and two cons, one about pool capacity and one about drinks service. Use at most 15 words per highlight.
 
-| Query | Expert highlight for Polo Towers Suites | What a reader learns |
+### One hotel, three reader priorities
+
+These expert highlights for Polo Towers Suites illustrate the requested structure. The wording is paraphrased from the paper.
+
+| Query | Expert highlight | What a reader learns |
 | --- | --- | --- |
-| Rooftop pool | The pool, whirlpool and grilling area overlook the Strip. | What makes the rooftop appealing |
-| Pool size | The pool holds just 30 people. | A constraint that may affect the trip |
-| Pool bar | Guests have no poolside drinks service. | Which amenity is missing |
+| Pro: rooftop pool | The pool, whirlpool and grilling area overlook the Strip. | What makes the rooftop appealing |
+| Con: pool size | The pool holds just 30 people. | A constraint that may affect the trip |
+| Con: pool bar | Guests have no poolside drinks service. | Which amenity is missing |
 
-Paraphrased from [Appendix I, Tables 10–12](https://arxiv.org/pdf/2509.00285#page=37). [Compare the six models’ answers](examples/README.md) to the same questions.
+Source: [Appendix I, Tables 10–12](https://arxiv.org/pdf/2509.00285#page=37). [Compare the six models’ answers](examples/README.md) to the same questions.
 
 ## From reviews to evidence-backed highlights
 
@@ -47,7 +51,7 @@ Paraphrased from [Appendix I, Tables 10–12](https://arxiv.org/pdf/2509.00285#p
 </p>
 
 1. **Retrieve.** BM25 ranks sentences by lexical overlap. Dense retrieval can also find related descriptions phrased differently. We keep five or ten sentences per query.
-2. **Synthesize.** A language model returns pros and cons in JSON. Each highlight covers one aspect in at most 15 words.
+2. **Synthesize.** Users set the number of pros and the number of cons independently. The model returns two lists in structured JSON. In our experiments, each highlight covers one aspect in at most 15 words.
 3. **Verify.** The [AOS extractor](Model/README.md) identifies the aspect, opinion and sentiment in both the evidence and the highlight. Comparing these triplets helps distinguish an incorrect topic from a reversed sentiment or a changed claim.
 
 ## OpinioBank
